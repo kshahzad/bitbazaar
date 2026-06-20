@@ -1,0 +1,27 @@
+{
+  "name": "bidbazaar",
+  "version": "0.1.0",
+  "private": true,
+  "description": "BidBazaar — open-source marketplace & service exchange platform (web + mobile)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {
+    "dev": "pnpm --filter @bidbazaar/web dev",
+    "build": "pnpm --filter @bidbazaar/db build && pnpm --filter @bidbazaar/core build && pnpm --filter @bidbazaar/web build",
+    "db:generate": "pnpm --filter @bidbazaar/db generate",
+    "db:push": "pnpm --filter @bidbazaar/db push",
+    "db:migrate": "pnpm --filter @bidbazaar/db migrate",
+    "db:seed": "pnpm --filter @bidbazaar/db seed",
+    "db:studio": "pnpm --filter @bidbazaar/db studio",
+    "env": "node scripts/setup-env.mjs",
+    "setup": "node scripts/setup-env.mjs && pnpm install && pnpm db:generate && pnpm db:push && pnpm db:seed",
+    "mobile": "pnpm --filter @bidbazaar/mobile start",
+    "lint": "echo \"(lint placeholder)\""
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3"
+  }
+}

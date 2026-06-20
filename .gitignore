@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Builds
+dist/
+build/
+.next/
+out/
+.expo/
+.turbo/
+*.tsbuildinfo
+
+# Env & secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Database (local SQLite dev)
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+packages/db/prisma/dev.db*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+
+# OCR worker cache
+*.traineddata
+.tesseract-cache/

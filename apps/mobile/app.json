@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "BidBazaar",
+    "slug": "bidbazaar",
+    "scheme": "bidbazaar",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "backgroundColor": "#7c3aed"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "app.bidbazaar"
+    },
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}

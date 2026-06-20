@@ -1,0 +1,54 @@
+# Optional production/integration services for BidBazaar (all open source).
+# None of these are required for local dev (SQLite + heuristic AI + in-memory
+# search work with no services). Bring up only what you need, e.g.:
+#
+#   docker compose up -d postgres
+#   docker compose up -d meilisearch
+#   docker compose up -d ollama
+#
+services:
+  # PostgreSQL — production database (swap schema.prisma provider to postgresql)
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: bidbazaar
+      POSTGRES_PASSWORD: bidbazaar
+      POSTGRES_DB: bidbazaar
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    # DATABASE_URL="postgresql://bidbazaar:bidbazaar@localhost:5432/bidbazaar?schema=public"
+
+  # Meilisearch — fast open-source search (SEARCH_PROVIDER=meilisearch)
+  meilisearch:
+    image: getmeili/meilisearch:v1.11
+    restart: unless-stopped
+    environment:
+      MEILI_MASTER_KEY: dev-master-key-change-me
+      MEILI_NO_ANALYTICS: "true"
+    ports:
+      - "7700:7700"
+    volumes:
+      - meilidata:/meili_data
+    # SEARCH_PROVIDER=meilisearch
+    # MEILISEARCH_HOST=http://localhost:7700
+    # MEILISEARCH_API_KEY=dev-master-key-change-me
+
+  # Ollama — local open-source LLM runtime (AI_PROVIDER=ollama)
+  ollama:
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollamadata:/root/.ollama
+    # After it's up:  docker exec -it bidbazaar-ollama-1 ollama pull llama3.2
+    # AI_PROVIDER=ollama
+    # OLLAMA_BASE_URL=http://localhost:11434
+
+volumes:
+  pgdata:
+  meilidata:
+  ollamadata:
